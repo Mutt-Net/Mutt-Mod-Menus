@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<string_table>
+	<string id="gamma_grp_gameplay">
+		<text>-- Геймплей --</text>
+	</string>
+	<string id="gamma_grp_combat">
+		<text>-- Бой --</text>
+	</string>
+	<string id="gamma_grp_economy">
+		<text>-- Экономика --</text>
+	</string>
+	<string id="gamma_grp_interface">
+		<text>-- Интерфейс --</text>
+	</string>
+	<string id="gamma_grp_visual">
+		<text>-- Графика --</text>
+	</string>
+	<string id="gamma_grp_audio">
+		<text>-- Звук --</text>
+	</string>
+	<string id="ui_mcm_gamma_sep_expand">
+		<text>Развернуть группу</text>
+	</string>
+	<string id="ui_mcm_gamma_sep_collapse">
+		<text>Свернуть группу</text>
+	</string>
+</string_table>

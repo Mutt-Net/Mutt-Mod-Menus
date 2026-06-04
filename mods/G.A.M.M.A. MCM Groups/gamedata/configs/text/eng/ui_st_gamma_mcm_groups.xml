@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<string_table>
+	<string id="gamma_grp_gameplay">
+		<text>-- Gameplay --</text>
+	</string>
+	<string id="gamma_grp_combat">
+		<text>-- Combat --</text>
+	</string>
+	<string id="gamma_grp_economy">
+		<text>-- Economy --</text>
+	</string>
+	<string id="gamma_grp_interface">
+		<text>-- Interface --</text>
+	</string>
+	<string id="gamma_grp_visual">
+		<text>-- Visual --</text>
+	</string>
+	<string id="gamma_grp_audio">
+		<text>-- Audio --</text>
+	</string>
+	<string id="ui_mcm_gamma_sep_expand">
+		<text>Expand group</text>
+	</string>
+	<string id="ui_mcm_gamma_sep_collapse">
+		<text>Collapse group</text>
+	</string>
+</string_table>
