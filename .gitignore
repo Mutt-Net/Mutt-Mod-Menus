@@ -1,0 +1,28 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Deny everything by default; only explicitly whitelisted paths are tracked.
+# ─────────────────────────────────────────────────────────────────────────────
+*
+# Allow directory traversal so git can reach whitelisted files
+!*/
+
+# ─── Repo meta ───────────────────────────────────────────────────────────────
+!.gitignore
+!README.md
+
+# ─── Texture generator ───────────────────────────────────────────────────────
+# Only the script — everything else in .claude stays private
+!.claude/generate_mcm_bg.py
+
+# ─── G.A.M.M.A. MCM Groups — mod gamedata ───────────────────────────────────
+!mods/G.A.M.M.A. MCM Groups/gamedata/scripts/gamma_mcm_groups.script
+!mods/G.A.M.M.A. MCM Groups/gamedata/configs/ui/ui_mcm_16.xml
+!mods/G.A.M.M.A. MCM Groups/gamedata/configs/ui/textures_descr/ui_gamma_mcm.xml
+!mods/G.A.M.M.A. MCM Groups/gamedata/configs/text/eng/ui_st_gamma_mcm_groups.xml
+!mods/G.A.M.M.A. MCM Groups/gamedata/configs/text/rus/ui_st_gamma_mcm_groups.xml
+!mods/G.A.M.M.A. MCM Groups/gamedata/textures/ui/ui_mcm_background_gamma.dds
+!mods/G.A.M.M.A. MCM Groups/gamedata/textures/ui/ui_mcm_background_gamma.png
+!mods/G.A.M.M.A. MCM Groups/gamedata/textures/ui/ui_mcm_row_btn.dds
+!mods/G.A.M.M.A. MCM Groups/gamedata/textures/ui/ui_mcm_row_btn.png
+
+# ─── Patched MCM base script ─────────────────────────────────────────────────
+!mods/109- MCM Mod Configuration Menu - RavenAscendant/gamedata/scripts/ui_mcm.script
