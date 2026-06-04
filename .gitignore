@@ -16,6 +16,7 @@
 # ─── G.A.M.M.A. MCM Groups — mod gamedata ───────────────────────────────────
 !mods/G.A.M.M.A. MCM Groups/gamedata/scripts/gamma_mcm_groups.script
 !mods/G.A.M.M.A. MCM Groups/gamedata/configs/ui/ui_mcm_16.xml
+!mods/G.A.M.M.A. MCM Groups/gamedata/configs/ui/ui_options_16.xml
 !mods/G.A.M.M.A. MCM Groups/gamedata/configs/ui/textures_descr/ui_gamma_mcm.xml
 !mods/G.A.M.M.A. MCM Groups/gamedata/configs/text/eng/ui_st_gamma_mcm_groups.xml
 !mods/G.A.M.M.A. MCM Groups/gamedata/configs/text/rus/ui_st_gamma_mcm_groups.xml
