@@ -1,0 +1,150 @@
+-- G.A.M.M.A. MCM Groups
+-- Invoked by ui_mcm.script after gather_options() so all mods have registered.
+-- Sets sort_key on known entries to cluster them into labelled groups,
+-- then injects a visual separator entry at the head of each group.
+-- The hierarchy is NOT restructured, so all axr_options.ltx paths stay valid.
+
+local GROUPS = {
+    { id = "_gamma_sep_gameplay",  key = "01_0000", label = "gamma_grp_gameplay"  },
+    { id = "_gamma_sep_combat",    key = "02_0000", label = "gamma_grp_combat"    },
+    { id = "_gamma_sep_economy",   key = "03_0000", label = "gamma_grp_economy"   },
+    { id = "_gamma_sep_interface", key = "04_0000", label = "gamma_grp_interface" },
+    { id = "_gamma_sep_visual",    key = "05_0000", label = "gamma_grp_visual"    },
+    { id = "_gamma_sep_audio",     key = "06_0000", label = "gamma_grp_audio"     },
+}
+
+local SORT_MAP = {
+    -- 01  GAMEPLAY  — AI, spawns, world, quests, companions, progression
+    SMR                        = "01_smr",
+    idiots                     = "01_idiots",
+    dynamic_cover              = "01_dynamic_cover",
+    bountysquads               = "01_bountysquads",
+    customsquadsize            = "01_customsquadsize",
+    npe                        = "01_npe",
+    npe_module                 = "01_npe_module",
+    rad_ai                     = "01_rad_ai",
+    zone_keeper                = "01_zone_keeper",
+    companion_anti_awol        = "01_companion_anti_awol",
+    nomorefriendlyfire         = "01_nomorefriendlyfire",
+    extra_level_transitions    = "01_extra_level_transitions",
+    fast_travel_limiter        = "01_fast_travel_limiter",
+    skill_system               = "01_skill_system",
+    soulslike                  = "01_soulslike",
+    safer_start                = "01_safer_start",
+    smooth_prog                = "01_smooth_prog",
+    igi_tasks                  = "01_igi_tasks",
+    new_tasks_addon            = "01_new_tasks",
+    serious_the_job_can_wait   = "01_serious",
+    yasc                       = "01_yasc",
+    campfire_placeable         = "01_campfire_placeable",
+    -- 02  COMBAT  — weapons, gunplay, damage, optics, movement
+    fddar                      = "02_fddar",
+    liz_inex                   = "02_liz_inex",
+    weapon_cover_tilt          = "02_weapon_cover_tilt",
+    scop                       = "02_scop",
+    free_zoom                  = "02_free_zoom",
+    magnifier_switch           = "02_magnifier_switch",
+    mark_switch                = "02_mark_switch",
+    toggle_scope               = "02_toggle_scope",
+    ["3d_scopes"]              = "02_3d_scopes",
+    beef_nvg                   = "02_beef_nvg",
+    body_health_system         = "02_body_health_system",
+    blood_pool                 = "02_blood_pool",
+    wepl_hit_effect            = "02_wepl_hit_effect",
+    exo                        = "02_exo",
+    exo_power                  = "02_exo_power",
+    stealth                    = "02_stealth",
+    xcvbstealth                = "02_xcvbstealth",
+    nerfs                      = "02_nerfs",
+    rax_ammo_check             = "02_rax_ammo_check",
+    magazines                  = "02_magazines",
+    speed                      = "02_speed",
+    demonized_ledge_grabbing   = "02_ledge_grabbing",
+    gggf                       = "02_gggf",
+    -- 03  ECONOMY  — looting, crafting, trading, artefacts
+    auto_looter                = "03_auto_looter",
+    wpo                        = "03_wpo",
+    dph_loot_cond              = "03_dph_loot_cond",
+    outfitdrop                 = "03_outfitdrop",
+    trader_destockifier        = "03_trader_destockifier",
+    RF_package_patch           = "03_rf_package",
+    safe_af_craft              = "03_safe_af_craft",
+    item_artefact              = "03_item_artefact",
+    perk_based_artefacts       = "03_perk_based_artefacts",
+    supgrades                  = "03_supgrades",
+    unusable_parts_handler     = "03_unusable_parts",
+    grok_dd                    = "03_grok_dd",
+    ["21_game"]                = "03_21_game",
+    meat_spoiling              = "03_meat_spoiling",
+    EA_settings                = "03_ea_settings",
+    grok_artefacts_bip         = "03_grok_artefacts",
+    reworked_rf_receiver       = "03_rf_receiver",
+    -- 04  INTERFACE  — HUD, PDA, sorting, menus
+    SortingPlus                = "04_sortingplus",
+    dotmarks                   = "04_dotmarks",
+    milpda                     = "04_milpda",
+    item_icon_info             = "04_item_icon_info",
+    better_stats_bars          = "04_better_stats",
+    targetID                   = "04_targetid",
+    rad_status_icon_msv        = "04_rad_status",
+    campfires_on_map           = "04_campfires_map",
+    more_measurement_task_maps = "04_mmt_maps",
+    pda_taskboard              = "04_pda_taskboard",
+    haru_quick_action_wheel_mcm = "04_qaw",
+    crpmcm                     = "04_crpmcm",
+    pawsys                     = "04_pawsys",
+    dii                        = "04_dii",
+    dit                        = "04_dit",
+    patches_by_hotkey          = "04_patches_hotkey",
+    remember_outfit_belt       = "04_remember_outfit",
+    drop_item                  = "04_drop_item",
+    craft_in_tooltip           = "04_craft_tooltip",
+    aol_hf                     = "04_aol_hf",
+    glowsticks                 = "04_glowsticks",
+    demonized_dialog_fov       = "04_dialog_fov",
+    rax_mmt                    = "04_rax_mmt",
+    tmmr                       = "04_tmmr",
+    drx_da                     = "04_drx_da",
+    -- 05  VISUAL  — shaders, post-process, graphics
+    ssfx_module                = "05_ssfx",
+    dynamic_tonemap_extended   = "05_tonemap",
+    fftd                       = "05_fftd",
+    swm_legs                   = "05_swm_legs",
+    -- 06  AUDIO  — sounds, music, acoustic effects
+    grok_casings_sounds        = "06_casings",
+    oleh_misc_sounds           = "06_oleh_sounds",
+    eft_jump_sounds            = "06_eft_jump",
+    eft_rattle                 = "06_eft_rattle",
+    extended_movement_sounds   = "06_movement_sounds",
+    exo_servo_sounds           = "06_exo_sounds",
+    fmode_sound                = "06_fmode_sound",
+}
+
+local SEP_CLR = {255, 60, 150, 35}  -- olive green, matches STALKER aesthetic
+
+local function make_sep(sep)
+    return {
+        id       = sep.id,
+        text     = sep.label,
+        sort_key = sep.key,
+        clr      = SEP_CLR,
+        sh       = true,
+        gr       = {
+            { id = "line1",  type = "line" },
+            { id = "title",  type = "title", align = "c", text = sep.label },
+            { id = "line2",  type = "line" },
+        },
+    }
+end
+
+function apply(options)
+    for _, entry in ipairs(options) do
+        local sk = SORT_MAP[entry.id]
+        if sk then
+            entry.sort_key = sk
+        end
+    end
+    for _, sep in ipairs(GROUPS) do
+        table.insert(options, make_sep(sep))
+    end
+end

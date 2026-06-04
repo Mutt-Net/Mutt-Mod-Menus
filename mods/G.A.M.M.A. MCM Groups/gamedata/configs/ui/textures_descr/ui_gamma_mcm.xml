@@ -1,0 +1,15 @@
+<w>
+    <file name="ui\ui_mcm_row_btn">
+
+        <!-- Sidebar row button states.  Each strip is 194x22px — rendered at
+             1:1 scale so the 4px LED indicator at x=0..3 maps exactly to screen.
+             _e / _d  y=  0  unselected / disabled
+             _h       y= 44  hover
+             _t       y= 66  selected  -->
+        <texture id="gamma_mcm_row_e" x="0" y="0"  width="194" height="22" />
+        <texture id="gamma_mcm_row_d" x="0" y="0"  width="194" height="22" />
+        <texture id="gamma_mcm_row_h" x="0" y="44" width="194" height="22" />
+        <texture id="gamma_mcm_row_t" x="0" y="66" width="194" height="22" />
+
+    </file>
+</w>
