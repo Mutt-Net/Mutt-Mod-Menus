@@ -1,0 +1,15 @@
+-- G.A.M.M.A. MCM User Group Overrides
+-- Map custom or unlisted mod IDs to a category group.
+-- Edit this file to sort mods that aren't in the built-in SORT_MAP.
+--
+-- Valid group names:  gameplay  combat  economy  interface  visual  audio
+--
+-- Example:
+--   map = {
+--       my_custom_mod = "gameplay",
+--       some_weapon_pack = "combat",
+--   }
+
+map = {
+
+}

@@ -3,6 +3,20 @@
 -- Sets sort_key on known entries to cluster them into labelled groups,
 -- then injects a visual separator entry at the head of each group.
 -- The hierarchy is NOT restructured, so all axr_options.ltx paths stay valid.
+--
+-- AUTO-SORTING for custom mods (two mechanisms, applied when SORT_MAP has no entry):
+--   1. User override file: edit gamma_mcm_user_groups.script and add entries to the `map`
+--      table  →  my_custom_mod = "gameplay"
+--   2. Self-tagging: mod authors add  gamma_grp = "combat"  to their MCM root table.
+
+local GROUP_PREFIX = {
+    gameplay  = "01",
+    combat    = "02",
+    economy   = "03",
+    interface = "04",
+    visual    = "05",
+    audio     = "06",
+}
 
 local GROUPS = {
     { id = "_gamma_sep_gameplay",  key = "01_0000", label = "gamma_grp_gameplay"  },
@@ -138,8 +152,15 @@ local function make_sep(sep)
 end
 
 function apply(options)
+    local user_map = gamma_mcm_user_groups and gamma_mcm_user_groups.map or {}
     for _, entry in ipairs(options) do
         local sk = SORT_MAP[entry.id]
+        if not sk then
+            local tag = user_map[entry.id] or entry.gamma_grp
+            if tag and GROUP_PREFIX[tag] then
+                sk = GROUP_PREFIX[tag] .. "_" .. entry.id
+            end
+        end
         if sk then
             entry.sort_key = sk
         end
