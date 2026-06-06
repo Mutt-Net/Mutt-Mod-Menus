@@ -1,0 +1,4 @@
+-- lua_ext stub: vanilla lua_ext.script cannot load in this environment.
+-- This empty override prevents "Failed to load script lua_ext" at startup.
+-- Any string/table extensions lua_ext would have provided are handled by
+-- other GAMMA scripts or are not needed in this modpack configuration.
